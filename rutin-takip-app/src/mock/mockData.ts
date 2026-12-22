@@ -1,0 +1,198 @@
+import { User, Activity } from '../types';
+
+export const CURRENT_USER: User = {
+  id: 'user_1',
+  username: 'mertyilmaz',
+  name: 'Mert Yılmaz',
+  avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250',
+  bio: 'YKS 2026 Hedef Derece 🎯 | Duolingo İspanyolca | Ev Fitness & Halı Saha',
+  streakDays: 14,
+  level: 7,
+  xp: 3450,
+  nextLevelXp: 4000,
+  totalActivitiesCount: 48,
+  weeklyGoals: {
+    paragrafNetTarget: 35,
+    currentParagrafAvg: 33.75,
+    duolingoMinutesTarget: 200,
+    currentDuolingoMinutes: 165,
+    fitnessSessionsTarget: 4,
+    currentFitnessSessions: 3,
+    halisahaTarget: 1,
+    currentHalisahaCount: 1,
+  },
+};
+
+export const FRIEND_USER: User = {
+  id: 'user_2',
+  username: 'kaandemir',
+  name: 'Kaan Demir',
+  avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=250',
+  bio: 'KPSS Türkçe & Genel Kültür | Duolingo Almanca | Halı Saha 10 Numarası ⚽',
+  streakDays: 12,
+  level: 6,
+  xp: 2980,
+  nextLevelXp: 3500,
+  totalActivitiesCount: 42,
+  weeklyGoals: {
+    paragrafNetTarget: 32,
+    currentParagrafAvg: 30.5,
+    duolingoMinutesTarget: 180,
+    currentDuolingoMinutes: 140,
+    fitnessSessionsTarget: 3,
+    currentFitnessSessions: 3,
+    halisahaTarget: 1,
+    currentHalisahaCount: 1,
+  },
+};
+
+export const INITIAL_ACTIVITIES: Activity[] = [
+  {
+    id: 'act_1',
+    userId: 'user_1',
+    userName: 'Mert Yılmaz',
+    userAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250',
+    category: 'paragraf',
+    title: '3 Dört Beş YKS Paragraf Denemesi #14',
+    description: 'Son 5 soruda odaklanma düştü ama süre yönetimi harikaydı. 30 dakikada bitti.',
+    date: 'Bugün 19:45',
+    createdAt: new Date(Date.now() - 1000 * 60 * 120).toISOString(),
+    details: {
+      paragraf: {
+        examType: 'YKS',
+        totalQuestions: 40,
+        correct: 36,
+        incorrect: 3,
+        net: 35.25,
+      },
+    },
+    kudos: [
+      { id: 'k_1', userId: 'user_2', userName: 'Kaan Demir', emoji: '🔥' },
+      { id: 'k_2', userId: 'user_2', userName: 'Kaan Demir', emoji: '📚' },
+    ],
+    comments: [
+      {
+        id: 'c_1',
+        userId: 'user_2',
+        userName: 'Kaan Demir',
+        userAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=250',
+        text: 'Efsane net kanka! 35 netin üzerine çıktın artık derece garantisi 💪',
+        createdAt: '19:50',
+      },
+    ],
+  },
+  {
+    id: 'act_2',
+    userId: 'user_2',
+    userName: 'Kaan Demir',
+    userAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=250',
+    category: 'halisaha',
+    title: 'Perşembe Halı Saha Maçı - Kapanış Galibiyeti ⚽',
+    description: 'Sol kanattan gelişen atakta müthiş bir plase gol attım. 8-5 kazandık.',
+    date: 'Dün 22:30',
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 22).toISOString(),
+    details: {
+      halisaha: {
+        matchResult: 'Galibiyet',
+        score: '8 - 5',
+        goals: 3,
+        assists: 2,
+        rating: 9.5,
+        position: 'Sol Kanat / Forvet',
+      },
+    },
+    kudos: [
+      { id: 'k_3', userId: 'user_1', userName: 'Mert Yılmaz', emoji: '⚽' },
+      { id: 'k_4', userId: 'user_1', userName: 'Mert Yılmaz', emoji: '🔥' },
+    ],
+    comments: [
+      {
+        id: 'c_2',
+        userId: 'user_1',
+        userName: 'Mert Yılmaz',
+        userAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250',
+        text: '3 gol 2 asist nedir adamım! Haftaya ben de kadroya dahil oluyorum 😎',
+        createdAt: '22:45',
+      },
+    ],
+  },
+  {
+    id: 'act_3',
+    userId: 'user_1',
+    userName: 'Mert Yılmaz',
+    userAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250',
+    category: 'duolingo',
+    title: 'Duolingo İspanyolca Unit 18 Seviye İlerlemesi',
+    description: 'Gündelik konuşma kalıplarını ve geçmiş zaman çekimlerini tamamladım.',
+    date: 'Bugün 15:10',
+    createdAt: new Date(Date.now() - 1000 * 60 * 360).toISOString(),
+    details: {
+      duolingo: {
+        language: 'İspanyolca 🇪🇸',
+        minutes: 45,
+        xp: 240,
+        completedLessons: 6,
+      },
+    },
+    kudos: [
+      { id: 'k_5', userId: 'user_2', userName: 'Kaan Demir', emoji: '🎉' },
+    ],
+    comments: [],
+  },
+  {
+    id: 'act_4',
+    userId: 'user_2',
+    userName: 'Kaan Demir',
+    userAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=250',
+    category: 'fitness',
+    title: 'Evde Göğüs & Kol Fitness Antrenmanı 💪',
+    description: 'Şınav setlerinde dinlenme sürelerini 45 saniyeye düşürdüm. Pompa hissi üst düzey!',
+    date: 'Dün 18:20',
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 26).toISOString(),
+    details: {
+      fitness: {
+        workoutType: 'Göğüs & Triceps',
+        durationMinutes: 50,
+        calories: 380,
+        repsOrSets: '60 Şınav, 4x12 Dips, 4x15 Dumbbell Curl',
+      },
+    },
+    kudos: [
+      { id: 'k_6', userId: 'user_1', userName: 'Mert Yılmaz', emoji: '💪' },
+    ],
+    comments: [
+      {
+        id: 'c_3',
+        userId: 'user_1',
+        userName: 'Mert Yılmaz',
+        userAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250',
+        text: '60 şınav temiz. Yarın bacak günü unutma!',
+        createdAt: '18:40',
+      },
+    ],
+  },
+  {
+    id: 'act_5',
+    userId: 'user_2',
+    userName: 'Kaan Demir',
+    userAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=250',
+    category: 'paragraf',
+    title: 'KPSS Türkçe Paragraf Hız Denemesi',
+    description: 'Çok zorlayıcı mantık paragraf soruları vardı. Yine de net hedefimi yakaladım.',
+    date: '2 gün önce',
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 50).toISOString(),
+    details: {
+      paragraf: {
+        examType: 'KPSS',
+        totalQuestions: 30,
+        correct: 27,
+        incorrect: 2,
+        net: 26.5,
+      },
+    },
+    kudos: [
+      { id: 'k_7', userId: 'user_1', userName: 'Mert Yılmaz', emoji: '📚' },
+    ],
+    comments: [],
+  },
+];

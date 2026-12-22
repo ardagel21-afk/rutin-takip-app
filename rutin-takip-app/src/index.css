@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#06080D] text-slate-100 antialiased font-sans;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.04) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.05) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.03) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0F17;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F293D;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2A3650;
+}
+
+/* Glassmorphism utility classes */
+.glass-card {
+  @apply bg-[#0D111A]/80 backdrop-blur-xl border border-white/10 rounded-2xl shadow-xl transition-all duration-300;
+}
+
+.glass-card-hover {
+  @apply hover:border-emerald-500/30 hover:shadow-glow-emerald hover:bg-[#111723]/90;
+}
+
+.glass-input {
+  @apply bg-[#111723] border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/50 transition-all duration-200;
+}
+
+.glass-button-primary {
+  @apply bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black font-semibold rounded-xl px-5 py-3 shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2;
+}
+
+.glass-button-secondary {
+  @apply bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 font-medium rounded-xl px-4 py-2.5 border border-white/10 hover:border-white/20 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2;
+}
+
+/* Category Badge Colors */
+.badge-paragraf {
+  @apply bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+}
+
+.badge-duolingo {
+  @apply bg-violet-500/10 text-violet-400 border border-violet-500/20;
+}
+
+.badge-fitness {
+  @apply bg-cyan-500/10 text-cyan-400 border border-cyan-500/20;
+}
+
+.badge-halisaha {
+  @apply bg-amber-500/10 text-amber-400 border border-amber-500/20;
+}
+
+.badge-custom {
+  @apply bg-rose-500/10 text-rose-400 border border-rose-500/20;
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
